@@ -8,11 +8,11 @@ class Solution {
         }
     }
     public int ladderLength(String beginWord, String endWord, List<String> wordList) {
-        Set<String>set=new HashSet<>();
-        int n=wordList.size();
-        for(int i=0;i<n;i++){
-            set.add(wordList.get(i));
+        Set<String>set=new HashSet<>(wordList);
+        if (!set.contains(endWord)) {
+            return 0;
         }
+        int n=wordList.size();
         Queue<node>q=new LinkedList<>();
         q.add(new node(beginWord,1));
         while(!q.isEmpty()){
