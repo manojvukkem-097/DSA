@@ -12,7 +12,8 @@ class Solution {
             if(i<m&&s.charAt(i)==t.charAt(k)){
                 i++;
             }
+            if(i==m||j==m)return true;
         }
-        return j>=m;
+        return false;
     }
 }
