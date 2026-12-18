@@ -9,23 +9,19 @@ class Solution {
             sum[i]=sum[i-1]+nums[i];
             csum[i]=csum[i-1]+cost[i];
         }
-        long[][]dp=new long[n][n];
+        long[]dp=new long[n+1];
+        dp[n]=0;
         for(int l=n-1;l>=0;l--){
             long prev=l>0?csum[l-1]:0;
             long shift=(long)k*(csum[n-1]-prev);
+            long best=Long.MAX_VALUE;
             for(int r=n-1;r>=l;r--){
                 long rcost=sum[r]*(csum[r]-prev);
                 long ccost=shift+rcost;
-                if(r==n-1){
-                    dp[l][r]=ccost;
-                }
-                else{
-                    long pick=ccost+dp[r+1][r+1];
-                    long notpick=dp[l][r+1];
-                    dp[l][r]=Math.min(pick,notpick);
-                }
+                best=Math.min(best,ccost+dp[r+1]);
             }
+            dp[l]=best;
         }
-        return dp[0][0];
+        return dp[0];
     }
 }
