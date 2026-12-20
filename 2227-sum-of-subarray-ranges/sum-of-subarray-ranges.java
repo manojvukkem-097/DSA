@@ -1,72 +1,77 @@
 class Solution {
-    private int[]psee(int[]nums){
-        int[]s=new int[nums.length];
+    private int[]nsee(int[]nums){
+        int n=nums.length;
+        int[]ans=new int[n];
+        int[]s=new int[n];
         int top=-1;
-        int[]ans=new int[nums.length];
-        for(int i=0;i<nums.length;i++){
-            while(top!=-1&& nums[s[top]]>nums[i]){
+        for(int i=n-1;i>=0;i--){
+            while(top!=-1&&nums[s[top]]>nums[i]){
                 top--;
             }
-            ans[i]=top!=-1?s[top]:-1;
+            ans[i]=top==-1?n:s[top];
             s[++top]=i;
         }
         return ans;
     }
-     private int[]nse(int[]nums){
-        int[]s=new int[nums.length];
+    private int[]pse(int[]nums){
+        int n=nums.length;
+        int[]ans=new int[n];
+        int[]s=new int[n];
         int top=-1;
-        int[]ans=new int[nums.length];
-        for(int i=nums.length-1;i>=0;i--){
-            while(top!=-1 && nums[s[top]]>=nums[i]){
+        for(int i=0;i<n;i++){
+            while(top!=-1&&nums[s[top]]>=nums[i]){
                 top--;
             }
-            ans[i]=top!=-1?s[top]:nums.length;
+            ans[i]=top==-1?-1:s[top];
             s[++top]=i;
         }
         return ans;
     }
-     private int[]pgee(int[]nums){
-        int[]s=new int[nums.length];
+    private int[]nge(int[]nums){
+        int n=nums.length;
+        int[]ans=new int[n];
+        int[]s=new int[n];
         int top=-1;
-        int[]ans=new int[nums.length];
-        for(int i=0;i<nums.length;i++){
-            while(top!=-1&& nums[s[top]]<nums[i]){
+        for(int i=n-1;i>=0;i--){
+            while(top!=-1&&nums[s[top]]<=nums[i]){
                 top--;
             }
-            ans[i]=top!=-1?s[top]:-1;
+            ans[i]=top==-1?n:s[top];
             s[++top]=i;
         }
         return ans;
     }
-     private int[]nge(int[]nums){
-        int[]s=new int[nums.length];
+    private int[]pgee(int[]nums){
+        int n=nums.length;
+        int[]ans=new int[n];
+        int[]s=new int[n];
         int top=-1;
-        int[]ans=new int[nums.length];
-        for(int i=nums.length-1;i>=0;i--){
-            while(top!=-1&& nums[s[top]]<=nums[i]){
+        for(int i=0;i<n;i++){
+            while(top!=-1&&nums[s[top]]<nums[i]){
                 top--;
             }
-            ans[i]=top!=-1?s[top]:nums.length;
+            ans[i]=top==-1?-1:s[top];
             s[++top]=i;
         }
         return ans;
     }
     public long subArrayRanges(int[] nums) {
         long smin=0;
-        int[]previous=psee(nums);
-        int[]next=nse(nums);
-        for(int i=0;i<nums.length;i++){
-            long left=i-previous[i];
-            long right=next[i]-i;
-            smin+=left*right*nums[i];
+        int n=nums.length;
+        int[]ls=pse(nums);
+        int[]rs=nsee(nums);
+        for(int i=0;i<n;i++){
+            int left=i-ls[i];
+            int right=rs[i]-i;
+            smin+=(long)left*right*nums[i];
         }
         long smax=0;
-        int[]prev=pgee(nums);
-        int[]nex=nge(nums);
-        for(int i=0;i<nums.length;i++){
-            long left=i-prev[i];
-            long right=nex[i]-i;
-            smax+=left*right*nums[i];
+        int[]lg=pgee(nums);
+        int[]rg=nge(nums);
+        for(int i=0;i<n;i++){
+            int left=i-lg[i];
+            int right=rg[i]-i;
+            smax+=(long)left*right*nums[i];
         }
         return smax-smin;
     }
