@@ -1,20 +1,27 @@
 class Solution {
     public int minDeletion(String s, int k) {
-        int ans=0;
+        int[]map=new int[26];
         int distinct=0;
-        Map<Character,Integer>map=new HashMap<>();
-        for(char c:s.toCharArray()){
-            map.put(c,map.getOrDefault(c,0)+1);
-            if(map.get(c)==1){
+        for(int i=0;i<s.length();i++){
+            int x=s.charAt(i)-'a';
+            if(map[x]==0){
                 distinct++;
             }
+            map[x]++;
         }
-        if(distinct==k)return 0;
-        PriorityQueue<Map.Entry<Character,Integer>>pq=new PriorityQueue<>((a,b)->a.getValue()-b.getValue());
-        pq.addAll(map.entrySet());
-        while(distinct>k&&!pq.isEmpty()){
-            Map.Entry<Character,Integer>entry=pq.poll();
-            ans+=entry.getValue();
+        if(distinct<=k)return 0;
+        int ans=0;
+        while(distinct>k){
+            int min=Integer.MAX_VALUE;
+            int index=-1;
+            for(int i=0;i<26;i++){
+                if(map[i]!=0&&min>map[i]){
+                    min=map[i];
+                    index=i;
+                }
+            }
+            ans+=map[index];
+            map[index]=0;
             distinct--;
         }
         return ans;
