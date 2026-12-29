@@ -12,24 +12,21 @@ class Solution {
             pre[v]|=(1<<u);
         }
         int[]dp=new int[1<<n];
-        Arrays.fill(dp,-1);
-        return solve(0,dp);
-    }
-    private int solve(int mask,int[]dp){
-        if(mask==(1<<n)-1)return 0;
-        if(dp[mask]!=-1)return dp[mask];
-        int pos=Integer.bitCount(mask)+1;
-        int ans=Integer.MIN_VALUE;
-        for(int i=0;i<n;i++){
-            if((mask&(1<<i))!=0){
-                continue;
+        for(int mask=(1<<n)-2;mask>=0;mask--){
+            int pos=Integer.bitCount(mask)+1;
+            int ans=Integer.MIN_VALUE;
+            for(int i=0;i<n;i++){
+                if((mask&(1<<i))!=0){
+                    continue;
+                }
+                if((mask&pre[i])!=pre[i]){
+                    continue;
+                }
+                int newmask=mask|(1<<i);
+                ans=Math.max(ans,(pos*score[i])+dp[newmask]);
             }
-            if((mask&pre[i])!=pre[i]){
-                continue;
-            }
-            int newmask=mask|(1<<i);
-            ans=Math.max(ans,(pos*score[i])+solve(newmask,dp));
+            dp[mask]=ans;
         }
-        return dp[mask]=ans;
+        return dp[0];
     }
 }
